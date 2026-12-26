@@ -298,8 +298,9 @@ function printList() {
 
   const printArea = document.getElementById("printArea");
   printArea.innerHTML = html;
+  setTimeout(() => {
   window.print();
-  printArea.innerHTML = "";
+}, 500);
 }
 
 function escapeHTML(text) {
