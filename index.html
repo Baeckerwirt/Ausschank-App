@@ -148,6 +148,21 @@ button {
   <h3>Veranstaltung</h3>
   <input id="eventName" placeholder="Name der Veranstaltung">
 </div>
+  <div class="panel no-print">
+  <h3>Getränk hinzufügen</h3>
+
+  <input
+    type="text"
+    id="drinkName"
+    placeholder="Getränkenamen eingeben"
+  >
+
+  <select id="drinkCategory"></select>
+
+  <button class="action" onclick="addDrink()">
+    + Getränk hinzufügen
+  </button>
+</div>
 <div id="drinkArea" class="no-print"></div>
 <div class="panel no-print">
   <h3>Neues Getränk hinzufügen</h3>
@@ -188,10 +203,10 @@ let categories = [
 ];
 
 let drinks = [
-  {name:"Bier 🍺", category:"alkohol", count:0},
-  {name:"Wasser 💧", category:"alkoholfrei", count:0},
-  {name:"Cola 🥤", category:"alkoholfrei", count:0},
-  {name:"Limo 🍋", category:"alkoholfrei", count:0}
+  {name:"Bier ", category:"alkohol", count:0},
+  {name:"Wasser ", category:"alkoholfrei", count:0},
+  {name:"Spezi ", category:"alkoholfrei", count:0},
+  {name:"Apfelschorle ", category:"alkoholfrei", count:0}
 ];
 
 let eventName = "";
@@ -286,6 +301,7 @@ function render() {
 
   document.getElementById("eventName").value = eventName;
   updateCategorySelect();
+  renderCategoryManagement();
 }
 
 function updateCategorySelect() {
