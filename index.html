@@ -123,7 +123,7 @@ button.reset { background: #a93636; }
 @media print {
   body { background: white; color: black; }
   .no-print { display: none !important; }
-  #printList { display: block !important; }
+  #printArea { display: block !important; }
 }
 </style>
 </head>
@@ -151,7 +151,7 @@ button.reset { background: #a93636; }
   <input id="newCategoryName" placeholder="Name der neuen Kategorie">
   <button class="action" onclick="addCategory()">+ Kategorie hinzufügen</button>
 </div><button class="action print no-print" onclick="printList()">🖨️ Ausschankliste drucken</button>
-<div id="printList" style="display:none"></div>
+<div id="printArea" style="display:none"></div>
 <script>
 let categories = [
   {id:"alcohol", name:"Alkoholisch", color:"#2879d0"},
@@ -296,7 +296,7 @@ function printList() {
 
   html += "</table>";
 
-  const printArea = document.getElementById("printList");
+  const printArea = document.getElementById("printArea");
   printArea.innerHTML = html;
   window.print();
   printArea.innerHTML = "";
