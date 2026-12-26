@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ausschank-App</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #10141c;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #aaa;
+  margin-bottom: 30px;
+}
+
+.card {
+  background: #202936;
+  border-radius: 15px;
+  padding: 18px;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.drink-name {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.count {
+  font-size: 25px;
+  color: #55d68b;
+  margin-top: 8px;
+}
+
+button {
+  border: none;
+  border-radius: 12px;
+  padding: 15px 20px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.plus {
+  background: #208b49;
+  color: white;
+  font-size: 28px;
+  min-width: 65px;
+}
+
+.add {
+  background: #2879d0;
+  color: white;
+  width: 100%;
+  margin-top: 15px;
+}
+
+.reset {
+  background: #a93636;
+  color: white;
+  width: 100%;
+  margin-top: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #555;
+  background: #202936;
+  color: white;
+  font-size: 17px;
+  margin-top: 20px;
+}
+
+.total {
+  text-align: center;
+  background: #202936;
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 25px;
+}
+
+.total strong {
+  display: block;
+  font-size: 35px;
+  color: #55d68b;
+  margin-top: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🍻 Ausschank</h1>
+<p class="subtitle">Deine persönliche Getränkeübersicht</p>
+
+<div class="total">
+  Gesamtverbrauch
+  <strong id="total">0</strong>
+  Getränke
+</div>
+
+<div id="drinks"></div>
+
+<input id="newDrink" placeholder="Neues Getränk eingeben">
+
+<button class="add" onclick="addDrink()">
+  + Getränk hinzufügen
+</button>
+
+<button class="reset" onclick="resetAll()">
+  Zähler zurücksetzen
+</button>
+
+<script>
+
+let drinks = JSON.parse(
+  localStorage.getItem("drinks")
+) || [
+  {name: "Bier 🍺", count: 0},
+  {name: "Wasser 💧", count: 0},
+  {name: "Cola 🥤", count: 0},
+  {name: "Limo 🍋", count: 0}
+];
+
+function save() {
+  localStorage.setItem(
+    "drinks",
+    JSON.stringify(drinks)
+  );
+}
+
+function render() {
+  let html = "";
+  let total = 0;
+
+  drinks.forEach((drink, index) => {
+    total += drink.count;
+
+    html += `
+      <div class="card">
+        <div>
+          <div class="drink-name">
+            ${escapeHTML(drink.name)}
+          </div>
+          <div class="count">
+            ${drink.count} Stück
+          </div>
+        </div>
+
+        <button class="plus"
+          onclick="addCount(${index})">+</button>
+      </div>
+    `;
+  });
+
+  document.getElementById("drinks").innerHTML = html;
+  document.getElementById("total").innerText = total;
+}
+
+function escapeHTML(text) {
+  return text.replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+function addCount(index) {
+  drinks[index].count++;
+  save();
+  render();
+}
+
+function addDrink() {
+  let input = document.getElementById("newDrink");
+  let name = input.value.trim();
+
+  if (!name) {
+    alert("Bitte einen Getränkenamen eingeben!");
+    return;
+  }
+
+  drinks.push({
+    name: name,
+    count: 0
+  });
+
+  input.value = "";
+  save();
+  render();
+}
+
+function resetAll() {
+  if (confirm("Möchtest du wirklich alle Zähler zurücksetzen?")) {
+    drinks.forEach(drink => drink.count = 0);
+    save();
+    render();
+  }
+}
+
+render();
+
+</script>
+
+</body>
+</html>
