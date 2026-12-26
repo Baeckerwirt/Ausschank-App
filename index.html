@@ -164,6 +164,7 @@ button {
   </button>
 </div>
 <div id="drinkArea" class="no-print"></div>
+<div id="drinkManagement" class="panel no-print"></div>
 <div class="panel no-print">
   
 
@@ -300,6 +301,7 @@ function render() {
   document.getElementById("eventName").value = eventName;
   updateCategorySelect();
   renderCategoryManagement();
+  renderDrinkManagement();
 }
 
 function updateCategorySelect() {
@@ -339,7 +341,47 @@ function addDrink() {
   save();
   render();
 }
+function deleteDrink(index) {
+  const drink = drinks[index];
 
+  if (!drink) return;
+
+  if (!confirm("Möchtest du das Getränk '" + drink.name + "' wirklich löschen?")) {
+    return;
+  }
+
+  drinks.splice(index, 1);
+
+  save();
+  render();
+}
+
+function renderDrinkManagement() {
+  const area = document.getElementById("drinkManagement");
+
+  area.innerHTML = "<h3>Getränke verwalten</h3>";
+
+  drinks.forEach((drink, index) => {
+    const row = document.createElement("div");
+    row.style.display = "flex";
+    row.style.justifyContent = "space-between";
+    row.style.alignItems = "center";
+    row.style.marginBottom = "8px";
+    row.style.gap = "8px";
+
+    const name = document.createElement("span");
+    name.textContent = drink.name;
+
+    const button = document.createElement("button");
+    button.textContent = "🗑 Löschen";
+    button.style.background = "#b83232";
+    button.style.color = "white";
+    button.onclick = () => deleteDrink(index);
+
+    row.append(name, button);
+    area.appendChild(row);
+  });
+}
 function addCategory() {
   const input = document.getElementById("categoryName");
   const name = input.value.trim();
