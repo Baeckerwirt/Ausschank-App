@@ -126,7 +126,9 @@ input {
 <button class="add" onclick="addDrink()">
   + Getränk hinzufügen
 </button>
-
+<button class="add" onclick="printList()">
+  🖨️ Ausschankliste drucken
+</button>
 <button class="reset" onclick="resetAll()">
   Zähler zurücksetzen
 </button>
@@ -225,7 +227,66 @@ function resetAll() {
     render();
   }
 }
+function printList() {
+  const date = new Date().toLocaleDateString("de-DE");
+  const total = drinks.reduce((sum, drink) => sum + drink.count, 0);
+  const rows = drinks.map(drink =>
+    `<tr><td>${drink.name}</td><td>${drink.count}</td></tr>`
+  ).join("");
 
+  const printWindow = window.open("", "_blank");
+
+  if (!printWindow) {
+    alert("Bitte Pop-ups erlauben, um die Liste zu drucken.");
+    return;
+  }  printWindow.document.write(`
+    <!DOCTYPE html>
+    <html lang="de">
+    <head>
+      <meta charset="UTF-8">
+      <title>Ausschankliste</title>
+      <style>
+        body {
+          font-family: Arial, sans-serif;
+          color: #111;
+          padding: 24px;
+        }
+        h1 { font-size: 24px; }
+        table {
+          width: 100%;
+          border-collapse: collapse;
+        }
+        th, td {
+          padding: 10px;
+          border-bottom: 1px solid #ccc;
+          text-align: left;
+        }
+        th:last-child, td:last-child {
+          text-align: right;
+        }
+        tfoot { font-weight: bold; }
+      </style>
+    </head>    <body>
+      <h1>Ausschank – Übersicht</h1>
+      <p>Erstellt am: ${date}</p>
+      <table>
+        <thead>
+          <tr><th>Getränk</th><th>Anzahl</th></tr>
+        </thead>
+        <tbody>${rows}</tbody>
+        <tfoot>
+          <tr><td>Gesamt</td><td>${total}</td></tr>
+        </tfoot>
+      </table>
+      <script>
+        window.onload = function() { window.print(); };
+      <\/script>
+    </body>
+    </html>
+  `);
+
+  printWindow.document.close();
+}
 render();
 
 </script>
