@@ -248,62 +248,24 @@ function resetAll() {
 function printList() {
   const date = new Date().toLocaleDateString("de-DE");
   const total = drinks.reduce((sum, drink) => sum + drink.count, 0);
-  const rows = drinks.map(drink =>
-    `<tr><td>${drink.name}</td><td>${drink.count}</td></tr>`
-  ).join("");
 
-  const printWindow = window.open("", "_blank");
+  let list = "<h1>Ausschankliste</h1>";
+  list += "<p>Erstellt am: " + date + "</p>";
+  list += "<table style='width:100%;border-collapse:collapse'>";
+  list += "<tr><th style='text-align:left'>Getränk</th><th>Anzahl</th></tr>";
 
-  if (!printWindow) {
-    alert("Bitte Pop-ups erlauben, um die Liste zu drucken.");
-    return;
-  }  printWindow.document.write(`
-    <!DOCTYPE html>
-    <html lang="de">
-    <head>
-      <meta charset="UTF-8">
-      <title>Ausschankliste</title>
-      <style>
-        body {
-          font-family: Arial, sans-serif;
-          color: #111;
-          padding: 24px;
-        }
-        h1 { font-size: 24px; }
-        table {
-          width: 100%;
-          border-collapse: collapse;
-        }
-        th, td {
-          padding: 10px;
-          border-bottom: 1px solid #ccc;
-          text-align: left;
-        }
-        th:last-child, td:last-child {
-          text-align: right;
-        }
-        tfoot { font-weight: bold; }
-      </style>
-    </head>    <body>
-      <h1>Ausschank – Übersicht</h1>
-      <p>Erstellt am: ${date}</p>
-      <table>
-        <thead>
-          <tr><th>Getränk</th><th>Anzahl</th></tr>
-        </thead>
-        <tbody>${rows}</tbody>
-        <tfoot>
-          <tr><td>Gesamt</td><td>${total}</td></tr>
-        </tfoot>
-      </table>
-      <script>
-        window.onload = function() { window.print(); };
-      <\/script>
-    </body>
-    </html>
-  `);
+  drinks.forEach(drink => {
+    list += "<tr><td>" + escapeHTML(drink.name) + "</td><td style='text-align:right'>" + drink.count + "</td></tr>";
+  });
 
-  printWindow.document.close();
+  list += "<tr><th style='text-align:left'>Gesamt</th><th>" + total + "</th></tr>";
+  list += "</table>";
+
+  const original = document.body.innerHTML;
+  document.body.innerHTML = list;
+  window.print();
+  document.body.innerHTML = original;
+  render();
 }
 render();
 
