@@ -1,15 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ausschank-App</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -21,74 +17,13 @@ body {
 
 h1 {
   text-align: center;
-  margin-top: 20px;
+  font-size: 34px;
 }
 
 .subtitle {
   text-align: center;
   color: #aaa;
-  margin-bottom: 30px;
-}
-
-.card {
-  background: #202936;
-  border-radius: 15px;
-  padding: 18px;
-  margin-bottom: 15px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.drink-name {
-  font-size: 20px;
-  font-weight: bold;
-}
-
-.count {
-  font-size: 25px;
-  color: #55d68b;
-  margin-top: 8px;
-}
-
-button {
-  border: none;
-  border-radius: 12px;
-  padding: 15px 20px;
-  font-size: 18px;
-  cursor: pointer;
-}
-
-.plus {
-  background: #208b49;
-  color: white;
-  font-size: 28px;
-  min-width: 65px;
-}
-
-.add {
-  background: #2879d0;
-  color: white;
-  width: 100%;
-  margin-top: 15px;
-}
-
-.reset {
-  background: #a93636;
-  color: white;
-  width: 100%;
-  margin-top: 25px;
-}
-
-input {
-  width: 100%;
-  padding: 15px;
-  border-radius: 10px;
-  border: 1px solid #555;
-  background: #202936;
-  color: white;
-  font-size: 17px;
-  margin-top: 20px;
+  margin-bottom: 25px;
 }
 
 .total {
@@ -104,172 +39,277 @@ input {
   font-size: 35px;
   color: #55d68b;
   margin-top: 8px;
-}#drinks {
+}
+
+#drinks {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 
 .drink-tile {
-  background: #2879d0;
   color: white;
   border-radius: 15px;
-  min-height: 115px;
-  padding: 15px 8px;
+  min-height: 125px;
+  padding: 12px 6px;
   font-size: 19px;
   font-weight: bold;
-  touch-action: manipulation;
-  user-select: none;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
-.drink-tile span {
-  display: block;
+.drink-name {
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+.count {
   font-size: 25px;
-  margin-top: 8px;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.controls button {
+  border: none;
+  border-radius: 8px;
+  padding: 7px 18px;
+  font-size: 23px;
+  color: white;
+  cursor: pointer;
+}
+
+.plus { background: #145c35; }
+.minus { background: #9b3030; }
+
+.alcohol { background: #2879d0; }
+.alkoholfrei { background: #168b83; }
+.wein { background: #873e9c; }
+.schnaps { background: #bd7220; }
+.essen { background: #77703a; }
+.sonstiges { background: #555b70; }
+
+input, select {
+  width: 100%;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #555;
+  background: #202936;
+  color: white;
+  font-size: 17px;
+  margin-top: 12px;
+}
+
+button.action {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-size: 18px;
+  margin-top: 12px;
+  background: #2879d0;
+}
+
+button.print { background: #168b83; }
+button.reset { background: #a93636; }
+
+@media print {
+  body { background: white; color: black; }
+  .no-print { display: none !important; }
+  #printList { display: block !important; }
 }
 </style>
 </head>
-
 <body>
-
 <h1>🍻 Ausschank</h1>
 <p class="subtitle">Deine persönliche Getränkeübersicht</p>
-
-<div class="total">
+<div class="total no-print">
   Gesamtverbrauch
   <strong id="total">0</strong>
   Getränke
 </div>
-
-<div id="drinks"></div>
-
-<input id="newDrink" placeholder="Neues Getränk eingeben">
-
-<button class="add" onclick="addDrink()">
-  + Getränk hinzufügen
-</button>
-<button class="add" onclick="printList()">
-  🖨️ Ausschankliste drucken
-</button>
-<button class="reset" onclick="resetAll()">
-  Zähler zurücksetzen
-</button>
-
+<div id="drinks" class="no-print"></div>
+<div class="no-print">
+  <h3>Neues Getränk hinzufügen</h3>
+  <input id="newDrink" placeholder="Getränkename eingeben">
+  <select id="newCategory">
+    <option value="alcohol">Alkoholisch</option>
+    <option value="alkoholfrei">Alkoholfrei</option>
+    <option value="wein">Wein</option>
+    <option value="schnaps">Schnaps</option>
+    <option value="essen">Essen</option>
+    <option value="sonstiges">Sonstiges</option>
+  </select>
+  <h3>Eigene Kategorie hinzufügen</h3>
+  <input id="newCategoryName" placeholder="Name der neuen Kategorie">
+  <button class="action" onclick="addCategory()">+ Kategorie hinzufügen</button>
+</div><button class="action print no-print" onclick="printList()">🖨️ Ausschankliste drucken</button>
+<div id="printList" style="display:none"></div>
 <script>
-
-let drinks = JSON.parse(
-  localStorage.getItem("drinks")
-) || [
-  {name: "Bier 🍺", count: 0},
-  {name: "Wasser 💧", count: 0},
-  {name: "Cola 🥤", count: 0},
-  {name: "Limo 🍋", count: 0}
+let categories = [
+  {id:"alcohol", name:"Alkoholisch", color:"#2879d0"},
+  {id:"alkoholfrei", name:"Alkoholfrei", color:"#168b83"},
+  {id:"wein", name:"Wein", color:"#873e9c"},
+  {id:"schnaps", name:"Schnaps", color:"#bd7220"},
+  {id:"essen", name:"Essen", color:"#77703a"},
+  {id:"sonstiges", name:"Sonstiges", color:"#555b70"}
 ];
 
-function save() {
-  localStorage.setItem(
-    "drinks",
-    JSON.stringify(drinks)
-  );
-}
+let drinks = [
+  {name:"Bier 🍺", category:"alcohol", count:0},
+  {name:"Wasser 💧", category:"alkoholfrei", count:0},
+  {name:"Cola 🥤", category:"alkoholfrei", count:0},
+  {name:"Limo 🍋", category:"alkoholfrei", count:0}
+];
 
 function render() {
-  let html = "";
-  let total = 0;
+  const container = document.getElementById("drinks");
+  container.innerHTML = "";
 
   drinks.forEach((drink, index) => {
-    total += drink.count;
+    const category = categories.find(c => c.id === drink.category);
+    const color = category ? category.color : "#555b70";
 
-    html += `
-     <button class="drink-tile"
-          onpointerdown="startHold(${index})"
-          onpointerup="endHold()"
-          onpointerleave="endHold()"
-          onpointercancel="endHold()"
-          oncontextmenu="event.preventDefault()"
-          onclick="tapDrink(${index})">
-          ${escapeHTML(drink.name)}
-          <span>${drink.count} Stück</span>
-        </button>     `;
+    const tile = document.createElement("div");
+    tile.className = "drink-tile";
+    tile.style.background = color;
+
+    const name = document.createElement("div");
+    name.className = "drink-name";
+    name.textContent = drink.name;
+
+    const count = document.createElement("div");
+    count.className = "count";
+    count.textContent = drink.count + " Stück";
+
+    const controls = document.createElement("div");
+    controls.className = "controls";
+
+    const minus = document.createElement("button");
+    minus.className = "minus";
+    minus.textContent = "−";
+    minus.onclick = () => subtractCount(index);
+
+    const plus = document.createElement("button");
+    plus.className = "plus";
+    plus.textContent = "+";
+    plus.onclick = () => addCount(index);
+
+    controls.append(minus, plus);
+    tile.append(name, count, controls);
+    container.appendChild(tile);
   });
 
-  document.getElementById("drinks").innerHTML = html;
-  document.getElementById("total").innerText = total;
-}
-
-function escapeHTML(text) {
-  return text.replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[char]);
+  document.getElementById("total").textContent =
+    drinks.reduce((sum, drink) => sum + drink.count, 0);
 }
 
 function addCount(index) {
   drinks[index].count++;
-  save();
   render();
 }
+
 function subtractCount(index) {
   if (drinks[index].count > 0) {
     drinks[index].count--;
-    save();
     render();
   }
 }
+
 function addDrink() {
-  let input = document.getElementById("newDrink");
-  let name = input.value.trim();
+  const input = document.getElementById("newDrink");
+  const name = input.value.trim();
 
   if (!name) {
-    alert("Bitte einen Getränkenamen eingeben!");
+    alert("Bitte einen Getränkenamen eingeben.");
     return;
   }
 
   drinks.push({
     name: name,
+    category: document.getElementById("newCategory").value,
     count: 0
   });
 
   input.value = "";
-  save();
   render();
+}
+
+function addCategory() {
+  const input = document.getElementById("newCategoryName");
+  const name = input.value.trim();
+
+  if (!name) {
+    alert("Bitte einen Kategorienamen eingeben.");
+    return;
+  }
+
+  const id = "eigene" + Date.now();
+
+  categories.push({
+    id: id,
+    name: name,
+    color: "#555b70"
+  });
+
+  const option = document.createElement("option");
+  option.value = id;
+  option.textContent = name;
+  document.getElementById("newCategory").appendChild(option);
+
+  document.getElementById("newCategory").value = id;
+  input.value = "";
+  alert("Kategorie wurde hinzugefügt.");
 }
 
 function resetAll() {
   if (confirm("Möchtest du wirklich alle Zähler zurücksetzen?")) {
     drinks.forEach(drink => drink.count = 0);
-    save();
     render();
   }
 }
+
 function printList() {
   const date = new Date().toLocaleDateString("de-DE");
-  const total = drinks.reduce((sum, drink) => sum + drink.count, 0);
-
-  let list = "<h1>Ausschankliste</h1>";
-  list += "<p>Erstellt am: " + date + "</p>";
-  list += "<table style='width:100%;border-collapse:collapse'>";
-  list += "<tr><th style='text-align:left'>Getränk</th><th>Anzahl</th></tr>";
+  let html = `
+    <h1>Ausschankliste</h1>
+    <p>Erstellt am: ${date}</p>
+    <table style="width:100%;border-collapse:collapse">
+    <tr>
+      <th style="text-align:left;border-bottom:1px solid black;padding:8px">Getränk / Artikel</th>
+      <th style="text-align:right;border-bottom:1px solid black;padding:8px">Anzahl</th>
+    </tr>`;
 
   drinks.forEach(drink => {
-    list += "<tr><td>" + escapeHTML(drink.name) + "</td><td style='text-align:right'>" + drink.count + "</td></tr>";
+    html += `<tr>
+      <td style="padding:8px;border-bottom:1px solid #ccc">${escapeHTML(drink.name)}</td>
+      <td style="text-align:right;padding:8px;border-bottom:1px solid #ccc">${drink.count}</td>
+    </tr>`;
   });
 
-  list += "<tr><th style='text-align:left'>Gesamt</th><th>" + total + "</th></tr>";
-  list += "</table>";
+  html += "</table>";
 
-  const original = document.body.innerHTML;
-  document.body.innerHTML = list;
+  const printArea = document.getElementById("printList");
+  printArea.innerHTML = html;
   window.print();
-  document.body.innerHTML = original;
-  render();
+  printArea.innerHTML = "";
 }
+
+function escapeHTML(text) {
+  const element = document.createElement("div");
+  element.textContent = text;
+  return element.innerHTML;
+}
+
 render();
-
 </script>
-
 </body>
 </html>
+:::
