@@ -147,7 +147,7 @@ button.reset { background: #a93636; }
     <option value="essen">Essen</option>
     <option value="sonstiges">Sonstiges</option>
   </select>
-  <h3>Eigene Kategorie hinzufügen</h3>
+  <button class="action" onclick="addDrink()">+ Getränk hinzufügen</button><h3>Eigene Kategorie hinzufügen</h3>
   <input id="newCategoryName" placeholder="Name der neuen Kategorie">
   <button class="action" onclick="addCategory()">+ Kategorie hinzufügen</button>
 </div><button class="action print no-print" onclick="printList()">🖨️ Ausschankliste drucken</button>
@@ -239,6 +239,7 @@ function addDrink() {
   });
 
   input.value = "";
+  save();
   render();
 }
 
