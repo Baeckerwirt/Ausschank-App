@@ -9,152 +9,177 @@
 
 body {
   margin: 0;
-  padding: 20px;
-  background: #10141c;
+  padding: 18px;
+  background: #101722;
   color: white;
   font-family: Arial, sans-serif;
 }
 
-h1 {
-  text-align: center;
-  font-size: 34px;
+h1 { text-align: center; }
+
+.panel {
+  background: #202c3b;
+  padding: 16px;
+  border-radius: 14px;
+  margin-bottom: 18px;
 }
 
-.subtitle {
-  text-align: center;
-  color: #aaa;
-  margin-bottom: 25px;
+input, select {
+  width: 100%;
+  padding: 14px;
+  margin: 7px 0;
+  border-radius: 9px;
+  border: 1px solid #536174;
+  background: #111b29;
+  color: white;
+  font-size: 17px;
 }
 
-.total {
-  text-align: center;
-  background: #202936;
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  padding: 13px;
+  font-size: 16px;
+  color: white;
+}
+
+.action {
+  width: 100%;
+  background: #2879d0;
+  margin-top: 9px;
+}
+
+.category {
+  padding: 13px;
+  border-radius: 12px;
+  margin: 18px 0;
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.drinks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.drink {
+  min-height: 100px;
+  border-radius: 14px;
+  padding: 12px 5px;
+  font-size: 18px;
+  font-weight: bold;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.drink span {
+  font-size: 22px;
+}
+
+.summary {
+  background: #202c3b;
   padding: 20px;
-  border-radius: 15px;
-  margin-bottom: 25px;
+  border-radius: 14px;
+  text-align: center;
 }
 
-.total strong {
+.summary strong {
   display: block;
-  font-size: 35px;
+  font-size: 38px;
   color: #55d68b;
   margin-top: 8px;
 }
 
-#drinks {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.8);
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
 }
 
-.drink-tile {
-  color: white;
-  border-radius: 15px;
-  min-height: 125px;
-  padding: 12px 6px;
-  font-size: 19px;
-  font-weight: bold;
+.modal-box {
+  background: #26364a;
+  border-radius: 18px;
+  padding: 24px;
+  width: 100%;
+  max-width: 320px;
   text-align: center;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
 }
 
-.drink-name {
-  font-size: 19px;
-  margin-bottom: 8px;
-}
-
-.count {
-  font-size: 25px;
-}
-
-.controls {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 10px;
-}
-
-.controls button {
-  border: none;
-  border-radius: 8px;
-  padding: 7px 18px;
+.minus {
+  background: #b83232;
+  width: 100%;
   font-size: 23px;
-  color: white;
-  cursor: pointer;
+  margin: 15px 0;
 }
 
-.plus { background: #145c35; }
-.minus { background: #9b3030; }
-
-.alcohol { background: #2879d0; }
-.alkoholfrei { background: #168b83; }
-.wein { background: #873e9c; }
-.schnaps { background: #bd7220; }
-.essen { background: #77703a; }
-.sonstiges { background: #555b70; }
-
-input, select {
+.close {
+  background: #536174;
   width: 100%;
-  padding: 15px;
-  border-radius: 10px;
-  border: 1px solid #555;
-  background: #202936;
-  color: white;
-  font-size: 17px;
-  margin-top: 12px;
 }
-
-button.action {
-  width: 100%;
-  padding: 15px;
-  border: none;
-  border-radius: 10px;
-  color: white;
-  font-size: 18px;
-  margin-top: 12px;
-  background: #2879d0;
-}
-
-button.print { background: #168b83; }
-button.reset { background: #a93636; }
 
 @media print {
-  body { background: white; color: black; }
-  .no-print { display: none !important; }
+  body {
+    background: white;
+    color: black;
+    padding: 10px;
+  }
+  .no-print, .modal { display: none !important; }
   #printArea { display: block !important; }
 }
 </style>
 </head>
 <body>
 <h1>🍻 Ausschank</h1>
-<p class="subtitle">Deine persönliche Getränkeübersicht</p>
-<div class="no-print">
-    <h3>Veranstaltungsname</h3>
-    <input id="eventName" type="text" placeholder="Name der Veranstaltung">
-    <strong id="total" style="display:none">0</strong>
+<div class="panel no-print">
+  <h3>Veranstaltung</h3>
+  <input id="eventName" placeholder="Name der Veranstaltung">
 </div>
-<div id="drinks" class="no-print"></div>
-<div class="no-print">
+<div id="drinkArea" class="no-print"></div>
+<div class="panel no-print">
   <h3>Neues Getränk hinzufügen</h3>
-  <input id="newDrink" placeholder="Getränkename eingeben">
-  <select id="newCategory">
-    <option value="alcohol">Alkoholisch</option>
-    <option value="alkoholfrei">Alkoholfrei</option>
-    <option value="wein">Wein</option>
-    <option value="schnaps">Schnaps</option>
-    <option value="essen">Essen</option>
-    <option value="sonstiges">Sonstiges</option>
-  </select>
-  <button class="action" onclick="addDrink()">+ Getränk hinzufügen</button><h3>Eigene Kategorie hinzufügen</h3>
-  <input id="newCategoryName" placeholder="Name der neuen Kategorie">
+  <input id="drinkName" placeholder="Getränkename">
+</div>
+<div class="panel no-print">
+  <h3>Neue Kategorie erstellen</h3>
+  <input id="categoryName" placeholder="Kategoriename">
+  <input id="categoryColor" type="color" value="#2879d0">
   <button class="action" onclick="addCategory()">+ Kategorie hinzufügen</button>
-</div><button class="action print no-print" onclick="printList()">🖨️ Ausschankliste drucken</button>
-<div id="printArea"></div>
+</div>
+<div id="categoryManagement" class="panel no-print"></div>
+<div class="panel summary no-print">
+  Zusammenfassung
+  <strong id="total">0</strong>
+  Getränke insgesamt
+  <button class="action" onclick="printList()">🖨️ Ausschankliste drucken</button>
+</div>
+<div id="printArea" style="display:none"></div>
+<div class="modal" id="minusModal">
+  <div class="modal-box">
+    <h2 id="modalName">Getränk</h2>
+    <p>Ein Getränk abziehen?</p>
+    <button class="minus" onclick="subtractDrink()">−1 Getränk</button>
+    <button class="close" onclick="closeModal()">Abbrechen</button>
+  </div>
+</div>
 <script>
+const STORAGE_KEY = "ausschankAppV2";
+
 let categories = [
-  {id:"alcohol", name:"Alkoholisch", color:"#2879d0"},
+  {id:"alkohol", name:"Alkoholisch", color:"#a83232"},
   {id:"alkoholfrei", name:"Alkoholfrei", color:"#168b83"},
   {id:"wein", name:"Wein", color:"#873e9c"},
   {id:"schnaps", name:"Schnaps", color:"#bd7220"},
@@ -163,68 +188,126 @@ let categories = [
 ];
 
 let drinks = [
-  {name:"Bier 🍺", category:"alcohol", count:0},
+  {name:"Bier 🍺", category:"alkohol", count:0},
   {name:"Wasser 💧", category:"alkoholfrei", count:0},
   {name:"Cola 🥤", category:"alkoholfrei", count:0},
   {name:"Limo 🍋", category:"alkoholfrei", count:0}
 ];
 
+let eventName = "";
+let selectedDrink = null;
+let holdTimer = null;
+let longPressTriggered = false;
+
+function save() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({
+    categories, drinks, eventName
+  }));
+}
+
+function load() {
+  try {
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (data) {
+      if (Array.isArray(data.categories)) categories = data.categories;
+      if (Array.isArray(data.drinks)) drinks = data.drinks;
+      eventName = data.eventName || "";
+    }
+  } catch(e) {
+    console.warn("Gespeicherte Daten konnten nicht geladen werden.");
+  }
+}
+
 function render() {
-  const container = document.getElementById("drinks");
-  container.innerHTML = "";
+  const area = document.getElementById("drinkArea");
+  area.innerHTML = "";
 
-  drinks.forEach((drink, index) => {
-    const category = categories.find(c => c.id === drink.category);
-    const color = category ? category.color : "#555b70";
+  categories.forEach(category => {
+    const items = drinks
+      .map((drink, index) => ({...drink, index}))
+      .filter(drink => drink.category === category.id);
 
-    const tile = document.createElement("div");
-    tile.className = "drink-tile";
-    tile.style.background = color;
+    if (!items.length) return;
 
-    const name = document.createElement("div");
-    name.className = "drink-name";
-    name.textContent = drink.name;
+    const section = document.createElement("section");
 
-    const count = document.createElement("div");
-    count.className = "count";
-    count.textContent = drink.count + " Stück";
+    const heading = document.createElement("div");
+    heading.className = "category";
+    heading.style.background = category.color;
+    heading.textContent = category.name;
 
-    const controls = document.createElement("div");
-    controls.className = "controls";
+    const grid = document.createElement("div");
+    grid.className = "drinks";
 
-    const minus = document.createElement("button");
-    minus.className = "minus";
-    minus.textContent = "−";
-    minus.onclick = () => subtractCount(index);
+    items.forEach(drink => {
+      const tile = document.createElement("button");
+      tile.className = "drink";
+      tile.style.background = category.color;
 
-    const plus = document.createElement("button");
-    plus.className = "plus";
-    plus.textContent = "+";
-    plus.onclick = () => addCount(index);
+      const name = document.createElement("div");
+      name.textContent = drink.name;
 
-    controls.append(minus, plus);
-    tile.append(name, count, controls);
-    container.appendChild(tile);
+      const count = document.createElement("span");
+      count.textContent = drink.count + " Stück";
+
+      tile.append(name, count);
+
+      tile.addEventListener("pointerdown", () => {
+        longPressTriggered = false;
+        clearTimeout(holdTimer);
+        holdTimer = setTimeout(() => {
+          longPressTriggered = true;
+          openModal(drink.index);
+          renderCategoryManagement();
+        }, 600);
+      });
+
+      tile.addEventListener("pointerup", () => {
+        clearTimeout(holdTimer);
+        if (!longPressTriggered) {
+          drinks[drink.index].count++;
+          save();
+          render();
+        }
+      });
+
+      tile.addEventListener("pointerleave", () => clearTimeout(holdTimer));
+      tile.addEventListener("pointercancel", () => clearTimeout(holdTimer));
+
+      grid.appendChild(tile);
+    });
+
+    section.append(heading, grid);
+    area.appendChild(section);
   });
 
   document.getElementById("total").textContent =
     drinks.reduce((sum, drink) => sum + drink.count, 0);
+
+  document.getElementById("eventName").value = eventName;
+  updateCategorySelect();
 }
 
-function addCount(index) {
-  drinks[index].count++;
-  render();
-}
+function updateCategorySelect() {
+  const select = document.getElementById("drinkCategory");
+  const current = select.value;
 
-function subtractCount(index) {
-  if (drinks[index].count > 0) {
-    drinks[index].count--;
-    render();
+  select.innerHTML = "";
+
+  categories.forEach(category => {
+    const option = document.createElement("option");
+    option.value = category.id;
+    option.textContent = category.name;
+    select.appendChild(option);
+  });
+
+  if (categories.some(category => category.id === current)) {
+    select.value = current;
   }
 }
 
 function addDrink() {
-  const input = document.getElementById("newDrink");
+  const input = document.getElementById("drinkName");
   const name = input.value.trim();
 
   if (!name) {
@@ -233,8 +316,8 @@ function addDrink() {
   }
 
   drinks.push({
-    name: name,
-    category: document.getElementById("newCategory").value,
+    name,
+    category: document.getElementById("drinkCategory").value,
     count: 0
   });
 
@@ -244,7 +327,7 @@ function addDrink() {
 }
 
 function addCategory() {
-  const input = document.getElementById("newCategoryName");
+  const input = document.getElementById("categoryName");
   const name = input.value.trim();
 
   if (!name) {
@@ -252,35 +335,89 @@ function addCategory() {
     return;
   }
 
-  const id = "eigene" + Date.now();
-
   categories.push({
-    id: id,
-    name: name,
-    color: "#555b70"
+    id: "cat_" + Date.now(),
+    name,
+    color: document.getElementById("categoryColor").value
   });
 
-  const option = document.createElement("option");
-  option.value = id;
-  option.textContent = name;
-  document.getElementById("newCategory").appendChild(option);
-
-  document.getElementById("newCategory").value = id;
   input.value = "";
-  alert("Kategorie wurde hinzugefügt.");
+  save();
+  render();
+}
+function deleteCategory(id) {
+  const category = categories.find(c => c.id === id);
+  if (!category) return;
+
+  if (!confirm("Kategorie " + category.name + " wirklich löschen?")) return;
+
+  drinks.forEach(drink => {
+    if (drink.category === id) {
+      drink.category = "sonstiges";
+    }
+  });
+
+  categories = categories.filter(c => c.id !== id);
+
+  save();
+  render();
+  renderCategoryManagement();
 }
 
-function resetAll() {
-  if (confirm("Möchtest du wirklich alle Zähler zurücksetzen?")) {
-    drinks.forEach(drink => drink.count = 0);
+function renderCategoryManagement() {
+  const area = document.getElementById("categoryManagement");
+  area.innerHTML = "<h3>Eigene Kategorien verwalten</h3>";
+
+  categories.forEach(category => {
+    if (["alkohol", "alkoholfrei", "wein", "schnaps", "essen", "sonstiges"].includes(category.id)) return;
+
+    const button = document.createElement("button");
+    button.textContent = "🗑️ " + category.name + " löschen";
+    button.className = "action";
+    button.style.background = "#b83232";
+    button.onclick = () => deleteCategory(category.id);
+
+    area.appendChild(button);
+  });
+}
+function openModal(index) {
+  selectedDrink = index;
+  document.getElementById("modalName").textContent = drinks[index].name;
+  document.getElementById("minusModal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("minusModal").style.display = "none";
+  selectedDrink = null;
+}
+
+function subtractDrink() {
+  if (selectedDrink !== null && drinks[selectedDrink].count > 0) {
+    drinks[selectedDrink].count--;
+    save();
     render();
   }
+  closeModal();
+}
+
+document.getElementById("eventName").addEventListener("input", event => {
+  eventName = event.target.value;
+  save();
+});
+
+function escapeHTML(value) {
+  const element = document.createElement("div");
+  element.textContent = value;
+  return element.innerHTML;
 }
 
 function printList() {
   const date = new Date().toLocaleDateString("de-DE");
+  const total = drinks.reduce((sum, drink) => sum + drink.count, 0);
+
   let html = `
     <h1>Ausschankliste</h1>
+    <h2>${escapeHTML(eventName || "Veranstaltung")}</h2>
     <p>Erstellt am: ${date}</p>
     <table style="width:100%;border-collapse:collapse">
     <tr>
@@ -288,28 +425,30 @@ function printList() {
       <th style="text-align:right;border-bottom:1px solid black;padding:8px">Anzahl</th>
     </tr>`;
 
-  drinks.forEach(drink => {
-    html += `<tr>
-      <td style="padding:8px;border-bottom:1px solid #ccc">${escapeHTML(drink.name)}</td>
-      <td style="text-align:right;padding:8px;border-bottom:1px solid #ccc">${drink.count}</td>
-    </tr>`;
+  categories.forEach(category => {
+    const items = drinks.filter(drink => drink.category === category.id);
+    if (!items.length) return;
+
+    html += `<tr><td colspan="2" style="padding:10px 8px 4px;font-weight:bold">${escapeHTML(category.name)}</td></tr>`;
+
+    items.forEach(drink => {
+      html += `<tr>
+        <td style="padding:7px;border-bottom:1px solid #ccc">${escapeHTML(drink.name)}</td>
+        <td style="text-align:right;padding:7px;border-bottom:1px solid #ccc">${drink.count}</td>
+      </tr>`;
+    });
   });
 
-  html += "</table>";
+  html += `<tr>
+    <td style="padding:10px 8px;font-weight:bold">Gesamt</td>
+    <td style="text-align:right;padding:10px 8px;font-weight:bold">${total}</td>
+  </tr></table>`;
 
-  const printArea = document.getElementById("printArea");
-  printArea.innerHTML = html;
-  setTimeout(() => {
+  document.getElementById("printArea").innerHTML = html;
   window.print();
-}, 500);
 }
 
-function escapeHTML(text) {
-  const element = document.createElement("div");
-  element.textContent = text;
-  return element.innerHTML;
-}
-
+load();
 render();
 </script>
 </body>
