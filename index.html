@@ -104,6 +104,28 @@ input {
   font-size: 35px;
   color: #55d68b;
   margin-top: 8px;
+}#drinks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.drink-tile {
+  background: #2879d0;
+  color: white;
+  border-radius: 15px;
+  min-height: 115px;
+  padding: 15px 8px;
+  font-size: 19px;
+  font-weight: bold;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.drink-tile span {
+  display: block;
+  font-size: 25px;
+  margin-top: 8px;
 }
 </style>
 </head>
@@ -159,20 +181,16 @@ function render() {
     total += drink.count;
 
     html += `
-      <div class="card">
-        <div>
-          <div class="drink-name">
-            ${escapeHTML(drink.name)}
-          </div>
-          <div class="count">
-            ${drink.count} Stück
-          </div>
-        </div>
-        <button class="plus" onclick="subtractCount(${index})">−</button>
-        <button class="plus"
-         onclick="addCount(${index})">+</button>
-      </div>
-    `;
+     <button class="drink-tile"
+          onpointerdown="startHold(${index})"
+          onpointerup="endHold()"
+          onpointerleave="endHold()"
+          onpointercancel="endHold()"
+          oncontextmenu="event.preventDefault()"
+          onclick="tapDrink(${index})">
+          ${escapeHTML(drink.name)}
+          <span>${drink.count} Stück</span>
+        </button>     `;
   });
 
   document.getElementById("drinks").innerHTML = html;
