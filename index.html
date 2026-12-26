@@ -192,7 +192,13 @@ function addCount(index) {
   save();
   render();
 }
-
+function subtractCount(index) {
+  if (drinks[index].count > 0) {
+    drinks[index].count--;
+    save();
+    render();
+  }
+}
 function addDrink() {
   let input = document.getElementById("newDrink");
   let name = input.value.trim();
